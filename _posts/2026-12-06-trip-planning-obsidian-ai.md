@@ -273,9 +273,9 @@ The quality bar at the bottom of the workflow sums it up: *specific enough to bo
 
 ---
 
-## 5. Research Workflows: Flights and Hotels
+## 5. Research Workflows: Flights, Hotels, and Food
 
-Flights and hotels each get their own short workflow, so research is repeatable instead of improvised.
+Flights, hotels, and food each get their own short workflow, so research is repeatable instead of improvised.
 
 **Flight Research Workflow** fills in what I usually leave out: two adults in economy, my home airport, the main destination airport plus alternates within driving range, and the trip length plus one day shorter and one day longer. It then scans a whole month on Google Flights (the calendar, date grid, and price graph), cross-checks on Skyscanner, and suggests better dates unasked when they save roughly $100 or more for two, need one fewer PTO day, or have a much better schedule. The output is always a table (made-up example for the Yellowstone & Grand Teton trip):
 
@@ -299,9 +299,27 @@ and reports one table, sorted by distance to the base, not by price (made-up exa
 | Hyatt-family hotel (example) | Jackson · 25 min | Sep 11–13 (2n) | 20,000 | $460 | 2.3¢ | $0 on award · free parking | Sep 9 | Award open (free night fits) |
 | Marriott-family hotel (example) | Jackson · 30 min | Sep 11–13 (2n) | 55,000 | $410 | 0.7¢ | $25 parking | Sep 8 | Cash beats points |
 
+**Food Research Workflow** is handed off to my food specialist agent, which keeps its own research rules alongside a growing `Food Sources.md` note indexed by country and city. Every time it researches a new destination, useful local guides, food subreddits, and review sites get saved back into that file so the next trip doesn't start from scratch.
+
+A few rules keep the recommendations grounded instead of reading like a generic top-10 blog post:
+
+- **Start with the local platform.** Every search starts on Google Maps for ratings, review counts, current hours, and logistics, then pairs with whichever platform locals actually use—Tabelog in Japan, Wongnai in Thailand, and local dining guides or city subreddits in the US. Where the Michelin Guide covers the region, each candidate is checked on Michelin's own site (`★`, `Bib`, or `Listed`), purely as a label—it never reorders the list.
+- **Show the full ranked list first.** All dining research starts from the platform's ranking sorted by rating. The agent doesn't silently drop or reorder a restaurant for price, counter-only seating, booking difficulty, or the current route—a great meal is worth shifting the day for. Those constraints go in columns instead.
+- **Local food first, and what to order.** Deep notes open with what locals actually eat in that area and the top spots for each regional dish, leaning toward long-standing local shops over national chains. For each pick, the agent opens the restaurant's own page (never copying scores off search results) and reads recent reviews to pull out the signature dishes diners actually praise, along with real hours, closing days, and booking rules for the trip's dates.
+
+Output comes in two levels. For the main plan, the **Dining Guide** gets a short preliminary shortlist per meal: one strong pick and one or two backups, each with what to order, a direct map link, and any deal-breaker (last order, queue, or booking lead time). When I ask to *"dive in more"*, the agent writes a full ranked note in `Research/` (made-up example for Day 2 dinner in Jackson):
+
+| Rank | Restaurant | Area · drive | Type | Hours | Booking | Score (reviews) | What to order |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Teton Hearth (example) | Town Square · 5 min | Regional American | 5:00–9:30 PM (closed Tue) | OpenTable, 30d out | 4.7 (1,420) | Elk ragu, charred trout |
+| 2 | Valley Osteria (example) | West Jackson · 10 min | Italian | 5:30–10:00 PM | Resy, 14d out | 4.6 (890) | Handmade tajarin, tiramisu |
+| 3 | Pine & Dough (example) | Town Square · 6 min | Wood-fired pizza | 11:30 AM–9:00 PM | Walk-in only | 4.5 (1,150) | Wild mushroom pie (backup if late) |
+
+Like flights and hotels, food research is strictly read-only: neither the travel agent nor the food specialist agent calls a restaurant or reserves a table. Anything that needs a booking lands in Todo, with the link, lead time, and party size ready to book by hand or hand to a booking agent after I approve.
+
 **Unused points and card perks:** In `Projects/Credit Cards Usage/`, I keep notes tracking my cards, annual travel credits, free-night certificates, and points, along with their expiry dates. When the travel agent compares flights, hotels, or rental cars, it reads those notes and tries to put unused points and expiring perks to work where they fit—or flags when one is better saved for another trip—so nothing goes to waste. I still make the final call before anything gets redeemed.
 
-Both workflows share the same browser rules: read only, never sign in, book, or enter payment details unless I ask, stop at a CAPTCHA, and record every price with a source link and an `as of` date.
+All three workflows share the same browser rules: read only, never sign in, book, or enter payment details unless I ask, stop at a CAPTCHA, and record every price with a source link and an `as of` date.
 
 ---
 
