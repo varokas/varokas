@@ -4,6 +4,7 @@ url: "https://www.varokas.com"
 baseurl: ""
 lang: en
 timezone: Asia/Bangkok
+google_analytics: G-0VQ2KQ8LDQ
 
 permalink: /:slug/
 
