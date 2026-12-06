@@ -1,22 +1,22 @@
 ---
 layout: post
-title: GTD in Obsidian with the Tasks Plugin
+title: Running GTD with a Team of AI Agents
 date: '2026-12-06 00:00:00 +0000'
 slug: gtd-obsidian-tasks
 permalink: "/gtd-obsidian-tasks/"
 author: Varokas Panusuwan
-tags: [obsidian, gtd, ai-agents]
+tags: [ai-agents, openbot, obsidian, gtd]
 feature_image: https://images.unsplash.com/photo-1754039985008-a15410211b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.0.3&q=80&w=2000
 image: https://images.unsplash.com/photo-1754039985008-a15410211b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.0.3&q=80&w=2000
 visibility: public
 mermaid: true
 ---
 
-My Obsidian vault runs a Getting Things Done (GTD) to-do system: capture in the Inbox, keep next actions inside each project, use dates to hide things until they matter, and park paused projects in Someday. The Obsidian Tasks plugin shows it all in one place.
+I run Getting Things Done (GTD) with a small team of AI agents in [OpenBot](https://openbot.run/). I text Kate whenever something comes up, Claudia briefs me every morning, and Writer files everything into my Obsidian vault, so my to-do system stays clean without me maintaining it.
 
-Three AI agents do most of the upkeep. **Kate** captures things and ticks them off, **Claudia** builds a morning briefing from the same queries I read, and **Writer** files and archives notes. The system itself is only folders, Markdown checkboxes, and one plugin, so you can run it by hand first and add agents later.
+The agents don't keep a private database. Everything they touch is a plain Markdown note in the vault: an Inbox, projects with their next actions, dates that hide work until it matters, and a Someday folder for paused projects. I can open the same lists in Obsidian and work them by hand whenever I want.
 
-The end result is one note, `Tasks.md`, read top to bottom: **To sort → Due in the next 7 days → Now → Waiting for → On hold**.
+This post shows what a day looks like, how the agents are set up, and the vault structure they work in.
 
 ---
 
@@ -114,7 +114,67 @@ Kate:  That one needs the whole team. I've handed it to Claudia.
 
 ---
 
-## 1. The Layout
+## 1. The Agents
+
+The agents run in [OpenBot](https://openbot.run/) on my Mac. A few things about the setup make them reliable enough to trust with my to-do list:
+
+- **Instructions live in the vault.** Each agent has one instruction file, `Agents/<Name>/AGENTS.md`, that I edit in Obsidian. Its OpenBot workspace holds only a short pointer to that file.
+- **Narrow access.** OpenBot gives each agent only the folders I grant, and each agent's instructions list exactly what it may write. Kate adds to the Inbox and ticks things off; Claudia is read-only apart from her briefing notes; Writer edits notes only on request.
+- **They message each other.** Kate hands bigger work to Claudia, Claudia sends approved moves to Writer, and Claudia asks my calendar agent for the day's schedule.
+- **The briefing runs on a schedule.** Claudia's morning briefing is an OpenBot routine, so it happens whether or not I open a chat.
+- **Nothing irreversible happens without me.** Moves wait for my approval, and anything that books, pays, or sends goes through a separate agent after I approve it.
+
+### Kate: capture, tick-offs, and "what's next?"
+
+Kate is the quick front door. When I message her a one-line to-do, she appends it to `Inbox/Quick capture.md` as `- [ ] <text>`, adding `🛫` for "hold until X" and `📅` for a real deadline. Anything longer, like an idea or a pasted email, becomes its own note in `Inbox/`. She never files things out of the Inbox herself.
+
+To tick something off, she finds the matching open line, changes `- [ ]` to `- [x]`, and adds `✅` with today's date. She changes nothing else in the note. For "what's next?", she answers read-only from today's briefing and the to-do scan in a line or two. Anything bigger she hands to Claudia.
+
+### Claudia: the morning briefing and orchestration
+
+Claudia is the orchestrator. She delegates work to the right agent and tracks it, and she's read-only on the vault. Her only writes are new Inbox notes and her own briefing notes.
+
+Every morning her briefing:
+
+- runs the to-do scan and applies the date rules: hide future `🛫`, flag `🛫` = today as "Resurfaced today", and rank overdue and due-soon `📅` items;
+- lists every Inbox item with its kind (instruction, material, deferred, done) and a proposed destination for me to approve;
+- reviews every project for a clear next action, and flags projects that have none or look finished (she suggests archiving; I decide);
+- brings back Someday items whose revisit date has come;
+- adds the day's schedule, which she gets from my calendar agent.
+
+The full briefing is saved as a note. Only the urgent slice reaches me: overdue items, anything due within four days, things resurfacing today, and the `⏫` items. Kate turns that into a three-to-five-line morning message. Everything further out stays quiet until it's close.
+
+### Writer: filing, moving, and archiving
+
+Writer edits vault notes only on request. After I approve the Inbox list, Writer does the moves: a task becomes a `- [ ]` line under the right project's `## Next actions`, a paused project goes to `Someday/` with its revisit date, and finished or obsolete notes go to `Archive/`. Before touching a folder that has an owner, Writer asks that owner agent first. After any move or rename, Writer searches for the old path and fixes the links.
+
+The [typical day](#a-typical-day-with-kate-and-claudia) above shows all three working together.
+
+### Other specialists
+
+Kate, Claudia, and Writer aren't the whole team. Specialist agents handle their own areas: a **food research agent** finds restaurants, a **health research agent** handles health questions and owns that folder's task lines, and **BB** audits transactions every week and leaves a report that Claudia summarizes in the briefing. They follow the same rules as everyone else (owner lines, dates on the task line, the note as the source of truth), but each one is a job for another post.
+
+### How the agents read tasks without reading the vault
+
+No agent reads every file. One ripgrep search pulls only the open lines, with file and line number:
+
+```bash
+rg -n '^\s*- \[ \] ' Projects "Inbox/Quick capture.md"
+```
+
+A small script then filters those lines by `🛫` and `📅` against today, keeps the first ready line under each project's "Next actions", and reads the `revisit:` field in `Someday/`. A second search finds the `⏫` items:
+
+```bash
+rg -n '^\s*- \[ \] .*⏫' Projects "Inbox/Quick capture.md"
+```
+
+Both run in well under a tenth of a second on my vault.
+
+The note is always the single source of truth. Dates live on the task line, never in an agent's memory. If I tell an agent "hold this until Friday", the note's owner writes `🛫` on that line, so the hold survives chat resets and shows up in Obsidian like any other.
+
+---
+
+## 2. The Vault Layout
 
 Each GTD bucket maps to one place in the vault:
 
@@ -157,7 +217,7 @@ The calendar is the GTD "hard landscape": it holds only commitments tied to a ti
 
 ---
 
-## 2. Every Folder Explains Itself: AGENTS.md
+## 3. Every Folder Explains Itself: AGENTS.md
 
 Each top-level folder, and any domain with its own rules, has an `AGENTS.md`. An agent (or I) reads every `AGENTS.md` from the root down to the folder it's about to touch. A closer file can make the rules more specific, but it can't weaken the root's privacy or preservation rules.
 
@@ -234,7 +294,7 @@ Claude Code reads `CLAUDE.md`, not `AGENTS.md`, so the root and each top-level f
 
 ---
 
-## 3. Anatomy of a Project Note
+## 4. Anatomy of a Project Note
 
 A project note with real to-dos carries the `todo` tag and three sections. The example below is made up:
 
@@ -275,7 +335,7 @@ folder includes {{query.file.folder}}
 
 ---
 
-## 4. Start Dates vs. Real Deadlines
+## 5. Start Dates vs. Real Deadlines
 
 Every line uses the [Tasks emoji format](https://publish.obsidian.md/tasks/Reference/Task+Formats/Tasks+Emoji+Format), and dates are always `YYYY-MM-DD`:
 
@@ -294,7 +354,7 @@ Tasks also has a scheduled date (`⏳`). I don't use it; start and due cover eve
 
 ---
 
-## 5. Someday Notes with Revisit Dates
+## 6. Someday Notes with Revisit Dates
 
 A paused project is a note in `Someday/` with one frontmatter field:
 
@@ -342,30 +402,11 @@ Someday notes are never flagged for a missing next action. Being paused is the p
 
 ---
 
-## 6. The Daily View: Tasks.md
+## 7. Seeing It in Obsidian: The Tasks Plugin
 
-`Tasks.md` is five queries in a fixed order. Every project query shares the same first three lines: open tasks, under `Projects/`, in notes tagged `todo`:
+The agents never need Obsidian; they read the Markdown directly. For me, the [Tasks plugin](https://publish.obsidian.md/tasks/) turns the same lines into one daily view, `Tasks.md`, read top to bottom: **To sort → Due in the next 7 days → Now → Waiting for → On hold**. Each section is a short query. **Now**, for example:
 
 ````markdown
-## To sort
-
-```tasks
-not done
-path includes Inbox/Quick capture
-```
-
-## Due in the next 7 days
-
-```tasks
-not done
-path includes Projects
-filter by function (task.file.property('tags') ?? []).some(t => String(t).replace(/^#/, '').toLowerCase().split('/')[0] === 'todo')
-due before in 8 days
-sort by due
-```
-
-## Now
-
 ```tasks
 not done
 path includes Projects
@@ -375,99 +416,13 @@ description does not include Waiting on
 sort by due
 group by filename
 ```
-
-## Waiting for
-
-```tasks
-not done
-path includes Projects
-filter by function (task.file.property('tags') ?? []).some(t => String(t).replace(/^#/, '').toLowerCase().split('/')[0] === 'todo')
-description includes Waiting on
-sort by start
-```
-
-## On hold
-
-```tasks
-not done
-path includes Projects
-filter by function (task.file.property('tags') ?? []).some(t => String(t).replace(/^#/, '').toLowerCase().split('/')[0] === 'todo')
-starts after today
-sort by start
-```
 ````
 
-Under **To sort**, the note also embeds the `Inbox.base` view, so Inbox notes show up next to the one-liners. The `filter by function` line reads each note's `tags` property, drops a leading `#`, and keeps the note if the first part of any tag is `todo`. That's how `todo/home` counts and an untagged checklist doesn't.
+**To sort** lists the open lines in `Inbox/Quick capture.md`. The other sections swap `starts before tomorrow` for `due before in 8 days`, `description includes Waiting on`, or `starts after today`. The `filter by function` line keeps only notes tagged `todo`, including nested tags like `todo/home`.
 
-The daily routine is short: clear **To sort**, handle anything **Due**, then pick from **Now**. Once a week, glance at **On hold** and `Someday.base`.
+That line is JavaScript, which [Tasks 8.0.0 turns off by default](https://publish.obsidian.md/tasks/Scripting/JavaScript+in+Tasks+Queries). Turn on **Settings → Tasks → Searches → Enable custom searches**, and do it on every device: the setting is stored per device and doesn't sync. With it on, any Tasks query in the vault can run code, so keep it on only while you trust the vault's contents.
 
----
-
-## 7. The Per-Device Gotcha: Enable Custom Searches
-
-That `filter by function` line is JavaScript, and [since Tasks 8.0.0, JavaScript in Tasks queries is disabled by default](https://publish.obsidian.md/tasks/Scripting/JavaScript+in+Tasks+Queries). Turn it on in:
-
-**Settings → Tasks → Searches → Enable custom searches**
-
-Then do it again on every device. The docs say: "This setting is stored on this device only. If you sync this vault to other devices, you must enable the setting separately on each device." In my setup that means turning it on separately on the Mac and on the iPhone.
-
-The trade-off: with it on, any Tasks query in the vault can run code. Keep it on only while you trust everything in the vault, including synced or copied files.
-
-To install Tasks (by Clare Macrae and Ilyas Landikov; free, works on Mac and iOS): **Settings → Community plugins** → turn off Restricted mode → **Browse** → search "Tasks" → **Install** → **Enable**. Keep the default emoji date format.
-
----
-
-## 8. The Agents: Kate, Claudia, and Writer
-
-The agents follow the same files I do. Each has a narrow job and a short list of what it may write.
-
-### Kate: capture, tick-offs, and "what's next?"
-
-Kate is the quick front door. When I message her a one-line to-do, she appends it to `Inbox/Quick capture.md` as `- [ ] <text>`, adding `🛫` for "hold until X" and `📅` for a real deadline. Anything longer, like an idea or a pasted email, becomes its own note in `Inbox/`. She never files things out of the Inbox herself.
-
-To tick something off, she finds the matching open line, changes `- [ ]` to `- [x]`, and adds `✅` with today's date. She changes nothing else in the note. For "what's next?", she answers read-only from today's briefing and the to-do scan in a line or two. Anything bigger she hands to Claudia.
-
-### Claudia: the morning briefing and orchestration
-
-Claudia is the orchestrator. She delegates work to the right agent and tracks it, and she's read-only on the vault. Her only writes are new Inbox notes and her own briefing notes.
-
-Every morning her briefing:
-
-- runs the to-do scan and applies the date rules: hide future `🛫`, flag `🛫` = today as "Resurfaced today", and rank overdue and due-soon `📅` items;
-- lists every Inbox item with its kind (instruction, material, deferred, done) and a proposed destination for me to approve;
-- reviews every project for a clear next action, and flags projects that have none or look finished (she suggests archiving; I decide);
-- brings back Someday items whose revisit date has come;
-- adds the day's schedule, which she gets from my calendar agent.
-
-The full briefing is saved as a note. Only the urgent slice reaches me: overdue items, anything due within four days, things resurfacing today, and the `⏫` items. Kate turns that into a three-to-five-line morning message. Everything further out stays quiet until it's close.
-
-### Writer: filing, moving, and archiving
-
-Writer edits vault notes only on request. After I approve the Inbox list, Writer does the moves: a task becomes a `- [ ]` line under the right project's `## Next actions`, a paused project goes to `Someday/` with its revisit date, and finished or obsolete notes go to `Archive/`. Before touching a folder that has an owner, Writer asks that owner agent first. After any move or rename, Writer searches for the old path and fixes the links.
-
-The [typical day](#a-typical-day-with-kate-and-claudia) near the top shows all three working together.
-
-### Other specialists
-
-Kate, Claudia, and Writer aren't the whole team. Specialist agents handle their own areas: a **food research agent** finds restaurants, a **health research agent** handles health questions and owns that folder's task lines, and **BB** audits transactions every week and leaves a report that Claudia summarizes in the briefing. They follow the same rules as everyone else (owner lines, dates on the task line, the note as the source of truth), but each one is a job for another post.
-
-### How the agents read tasks without reading the vault
-
-No agent reads every file. One ripgrep search pulls only the open lines, with file and line number:
-
-```bash
-rg -n '^\s*- \[ \] ' Projects "Inbox/Quick capture.md"
-```
-
-A small script then filters those lines by `🛫` and `📅` against today, keeps the first ready line under each project's "Next actions", and reads the `revisit:` field in `Someday/`. A second search finds the `⏫` items:
-
-```bash
-rg -n '^\s*- \[ \] .*⏫' Projects "Inbox/Quick capture.md"
-```
-
-Both run in well under a tenth of a second on my vault.
-
-The note is always the single source of truth. Dates live on the task line, never in an agent's memory. If I tell an agent "hold this until Friday", the note's owner writes `🛫` on that line, so the hold survives chat resets and shows up in Obsidian like any other.
+My own routine in Obsidian is short: clear **To sort**, handle anything **Due**, then pick from **Now**. Most days, Kate's morning message already tells me which of those matter.
 
 ---
 
@@ -483,4 +438,4 @@ The note is always the single source of truth. Dates live on the task line, neve
 
 ---
 
-That's the whole system: four folders, one note per project with three sections, two date markers used strictly, and one daily view. The agents only make the upkeep cheaper. They follow the same rules, so I can still work the list by hand when I want to.
+That's the whole system: AI agents doing the upkeep on top of plain Markdown, with four folders, one note per project, and two date markers used strictly. Because the agents follow the same files I do, I can always open Obsidian and work the list by hand.
