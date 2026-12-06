@@ -6,6 +6,8 @@ slug: gtd-obsidian-tasks
 permalink: "/gtd-obsidian-tasks/"
 author: Varokas Panusuwan
 tags: [obsidian, gtd, ai-agents]
+feature_image: https://images.unsplash.com/photo-1754039985008-a15410211b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.0.3&q=80&w=2000
+image: https://images.unsplash.com/photo-1754039985008-a15410211b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.0.3&q=80&w=2000
 visibility: public
 mermaid: true
 ---
@@ -21,18 +23,17 @@ The end result is one note, `Tasks.md`, read top to bottom: **To sort → Due in
 ## How It Works
 
 ```mermaid
-graph LR
+graph TD
     Me["Me"] -- "quick to-do or idea" --> Kate["Kate"]
-    Kate -- "one-liner" --> QC["Inbox/Quick capture.md"]
-    Kate -- "longer note" --> IN["Inbox/ note"]
-    QC --> Claudia["Claudia: morning briefing"]
+    Kate -- "one-liner" --> QC["Inbox/<br>Quick capture.md"]
+    Kate -- "longer note" --> IN["Inbox/<br>new note"]
+    QC --> Claudia["Claudia:<br>morning briefing"]
     IN --> Claudia
-    Claudia -- "proposed home for each item" --> Me
-    Me -- "approve" --> Writer["Writer"]
-    Writer --> P["Projects/: Next actions"]
-    Writer --> S["Someday/ with revisit date"]
+    Claudia -- "proposes a home,<br>I approve" --> Writer["Writer"]
+    Writer --> P["Projects/<br>Next actions"]
+    Writer --> S["Someday/<br>revisit date"]
     Writer --> A["Archive/"]
-    P -- "ticked off with a done date" --> Done["Done section"]
+    P -- "ticked off" --> Done["Done section"]
 ```
 
 Everything lands in the Inbox. Once a day each item gets a home: a line in a project, a paused project in Someday, reference material in its folder, or the Archive. The Inbox ends each day empty.
