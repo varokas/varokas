@@ -277,11 +277,13 @@ The quality bar at the bottom of the workflow sums it up: *specific enough to bo
 
 Flights and hotels each get their own short workflow, so research is repeatable instead of improvised.
 
-**Flight Research Workflow** fills in what I usually leave out: two adults in economy, my home airport, the main destination airport plus alternates within driving range, and the trip length plus one day shorter and one day longer. It then scans a whole month on Google Flights (the calendar, date grid, and price graph), cross-checks on Skyscanner, and suggests better dates unasked when they save roughly $100 or more for two, need one fewer PTO day, or have a much better schedule. The output is always a table:
+**Flight Research Workflow** fills in what I usually leave out: two adults in economy, my home airport, the main destination airport plus alternates within driving range, and the trip length plus one day shorter and one day longer. It then scans a whole month on Google Flights (the calendar, date grid, and price graph), cross-checks on Skyscanner, and suggests better dates unasked when they save roughly $100 or more for two, need one fewer PTO day, or have a much better schedule. The output is always a table (made-up example for the Yellowstone & Grand Teton trip):
 
-```text
-Dates | PTO | Outbound | Return | Airline | Main for 2 | Saver for 2 | Notes
-```
+| Dates | PTO | Outbound | Return | Airline | Main for 2 | Saver for 2 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sat Sep 11 – Sun Sep 19 (9d) | 5d | HOME → JAC 9:00 AM nonstop | BZN → HOME 2:15 PM nonstop | Airline A | $1,140 | $940 | Requested dates; clean open-jaw |
+| Sun Sep 12 – Sun Sep 19 (8d) | 5d | HOME → JAC 10:15 AM nonstop | BZN → HOME 2:15 PM nonstop | Airline A | $980 | $810 | 1 day shorter; saves $160 for two |
+| Sat Sep 4 – Sun Sep 12 (9d) | 4d | HOME → JAC 9:00 AM nonstop | BZN → HOME 1:40 PM 1-stop | Airline B | $1,220 | $1,010 | Labor Day Mon Sep 6 saves 1 PTO day |
 
 **Hotel Research Workflow** searches Hyatt first, then Marriott, and records URL patterns for the pages that show award prices without signing in, such as Hyatt's Points Calendar and Marriott's rate calendar (checked signed out on 2026-11-30, per my notes). It computes the value of points the same way every time:
 
@@ -289,11 +291,13 @@ Dates | PTO | Outbound | Return | Airline | Main for 2 | Saver for 2 | Notes
 Cents per point = (cash all-in − cash you'd still pay on an award stay) ÷ points × 100
 ```
 
-and reports one table, sorted by distance to the base, not by price:
+and reports one table, sorted by distance to the base, not by price (made-up example for Nights 1–2):
 
-```text
-Hotel (brand) | Area · drive | Nights checked | Points/night | Cash all-in/night | ¢/pt | Fees · parking | Cancel by | Status
-```
+| Hotel (brand) | Area · drive | Nights checked | Points/night | Cash all-in/night | ¢/pt | Fees · parking | Cancel by | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Park Lodge (independent) | Jenny Lake · 5 min | Sep 11–13 (2n) | — | $420 | — | Free parking | Aug 28 | Bookable (cash) |
+| Hyatt-family hotel (example) | Jackson · 25 min | Sep 11–13 (2n) | 20,000 | $460 | 2.3¢ | $0 on award · free parking | Sep 9 | Award open (free night fits) |
+| Marriott-family hotel (example) | Jackson · 30 min | Sep 11–13 (2n) | 55,000 | $410 | 0.7¢ | $25 parking | Sep 8 | Cash beats points |
 
 **Unused points and card perks:** In `Projects/Credit Cards Usage/`, I keep notes tracking my cards, annual travel credits, free-night certificates, and points, along with their expiry dates. When the travel agent compares flights, hotels, or rental cars, it reads those notes and tries to put unused points and expiring perks to work where they fit—or flags when one is better saved for another trip—so nothing goes to waste. I still make the final call before anything gets redeemed.
 
