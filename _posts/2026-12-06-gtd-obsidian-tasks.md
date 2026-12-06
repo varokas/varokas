@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Running GTD with a Team of AI Agents
+title: Running GTD in Obsidian with a Team of AI Agents
 date: '2026-12-06 00:00:00 +0000'
 slug: gtd-obsidian-tasks
 permalink: "/gtd-obsidian-tasks/"
