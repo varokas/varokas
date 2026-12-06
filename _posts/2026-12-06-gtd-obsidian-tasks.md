@@ -448,7 +448,7 @@ The [typical day](#a-typical-day-with-kate-and-claudia) near the top shows all t
 
 ### Other specialists
 
-Kate, Claudia, and Writer aren't the whole team. Specialist agents handle their own areas: **Yada** researches restaurants, my **health research agent** handles health questions and owns that folder's task lines, and **BB** audits transactions every week and leaves a report that Claudia summarizes in the briefing. They follow the same rules as everyone else (owner lines, dates on the task line, the note as the source of truth), but each one is a job for another post.
+Kate, Claudia, and Writer aren't the whole team. Specialist agents handle their own areas: a **food research agent** finds restaurants, a **health research agent** handles health questions and owns that folder's task lines, and **BB** audits transactions every week and leaves a report that Claudia summarizes in the briefing. They follow the same rules as everyone else (owner lines, dates on the task line, the note as the source of truth), but each one is a job for another post.
 
 ### How the agents read tasks without reading the vault
 
