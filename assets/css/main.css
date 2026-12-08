@@ -20,7 +20,7 @@
   --syn-num: #a8d3b5;
 
   --sans: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "IBM Plex Sans Thai", monospace;
 
   --measure: 42rem;
 }
@@ -136,6 +136,32 @@ h1, h2, h3, h4 {
   color: var(--accent);
 }
 
+.lang-switch {
+  align-items: baseline;
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  gap: 0.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lang-switch .lang-current {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.lang-switch .lang-sep {
+  color: var(--line);
+}
+
+.lang-switch [lang="th"] {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .site-main {
   min-height: 70vh;
   padding-bottom: 4rem;
@@ -240,6 +266,11 @@ h1, h2, h3, h4 {
   margin-top: 4.5rem;
 }
 
+.empty-state {
+  color: var(--muted);
+  margin: 0;
+}
+
 /* ---- Archive (home + tag pages) ---- */
 
 .archive-year {
@@ -337,6 +368,25 @@ h1, h2, h3, h4 {
 .post-feature-image {
   border-radius: 4px;
   margin-top: 2rem;
+}
+
+.post-translation {
+  margin: -1.5rem 0 2rem;
+}
+
+.post-translation a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post-translation a:hover {
+  text-decoration: underline;
+}
+
+.post-translation a[lang="th"] {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  letter-spacing: 0;
 }
 
 .post-content h2 {
@@ -592,6 +642,34 @@ code {
   height: 100%;
   object-fit: cover;
   width: 100%;
+}
+
+/* ---- Thai typography ---- */
+
+html[lang="th"] body {
+  line-height: 1.8;
+}
+
+html[lang="th"] .post-title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[lang="th"] :is(h1, h2, h3, h4, .post-card-title) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html[lang="th"] .site-nav a,
+html[lang="th"] .section-label,
+html[lang="th"] .post-content th {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="th"] .post-content {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* ---- Small screens ---- */

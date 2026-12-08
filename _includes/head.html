@@ -3,12 +3,30 @@
 {% if jekyll.environment == "production" and site.google_analytics %}
   {% include google-analytics.html %}
 {% endif %}
-<title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title | escape }}</title>
-<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-{% feed_meta %}
+{%- assign en_url = nil -%}
+{%- assign th_url = nil -%}
+{%- if page.ref -%}
+  {%- assign ref_posts = site.posts | where: "ref", page.ref -%}
+  {%- assign ref_pages = site.pages | where: "ref", page.ref -%}
+  {%- assign ref_docs = ref_posts | concat: ref_pages -%}
+  {%- for doc in ref_docs -%}
+    {%- assign doc_lang = doc.lang | default: "en" -%}
+    {%- if doc_lang == "en" -%}
+      {%- assign en_url = doc.url -%}
+    {%- elsif doc_lang == "th" -%}
+      {%- assign th_url = doc.url -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if en_url and th_url %}
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="th" href="{{ th_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+{%- endif %}
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="{{ site.data.i18n.en.feed_title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" hreflang="th" title="{{ site.data.i18n.th.feed_title | escape }}" href="{{ '/th/feed.xml' | absolute_url }}">
 {% seo %}

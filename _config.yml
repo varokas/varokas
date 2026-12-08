@@ -3,10 +3,42 @@ description: "Notes on software and systems, written down so I don't have to sol
 url: "https://www.varokas.com"
 baseurl: ""
 lang: en
+locale: en_US
 timezone: Asia/Bangkok
 google_analytics: G-0VQ2KQ8LDQ
 
-permalink: /:slug/
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+      locale: en_US
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      lang: en
+      locale: en_US
+      permalink: /:slug/
+  - scope:
+      path: "_posts/th"
+      type: "posts"
+    values:
+      lang: th
+      locale: th_TH
+      permalink: /th/:slug/
+  - scope:
+      path: "_drafts/th"
+      type: "posts"
+    values:
+      lang: th
+      locale: th_TH
+      permalink: /th/:slug/
+  - scope:
+      path: "th"
+    values:
+      lang: th
+      locale: th_TH
 
 markdown: kramdown
 kramdown:
@@ -14,12 +46,8 @@ kramdown:
   hard_wrap: false
 
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-
-feed:
-  path: feed.xml
 
 exclude:
   - Gemfile

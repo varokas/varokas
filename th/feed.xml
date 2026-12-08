@@ -1,0 +1,7 @@
+---
+layout: null
+lang: th
+permalink: /th/feed.xml
+sitemap: false
+---
+{% include atom-feed.xml %}

@@ -1,12 +1,50 @@
 ---
 layout: default
 ---
+{%- assign page_lang = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[page_lang] | default: site.data.i18n.en -%}
+{%- assign alt_post = nil -%}
+{%- if page.ref -%}
+  {%- assign ref_posts = site.posts | where: "ref", page.ref -%}
+  {%- for p in ref_posts -%}
+    {%- assign p_lang = p.lang | default: "en" -%}
+    {%- if p_lang != page_lang -%}
+      {%- assign alt_post = p -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if page_lang == 'th' -%}
+  {%- assign same_lang_posts = site.posts | where: "lang", "th" -%}
+  {%- assign read_minutes = content | strip_html | normalize_whitespace | size | divided_by: 1000 | at_least: 1 -%}
+{%- else -%}
+  {%- assign same_lang_posts = site.posts | where_exp: "p", "p.lang != 'th'" -%}
+  {%- assign read_minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- endif -%}
+{%- assign prev_post = nil -%}
+{%- assign next_post = nil -%}
+{%- assign found_current = false -%}
+{%- for p in same_lang_posts -%}
+  {%- if found_current -%}
+    {%- assign prev_post = p -%}
+    {%- break -%}
+  {%- endif -%}
+  {%- if p.url == page.url -%}
+    {%- assign found_current = true -%}
+  {%- else -%}
+    {%- assign next_post = p -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if found_current == false -%}
+  {%- assign prev_post = nil -%}
+  {%- assign next_post = nil -%}
+{%- endif -%}
 <article class="post">
   <header class="post-header">
     <p class="post-eyebrow meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
       &middot;
-      {% assign words = content | strip_html | number_of_words %}{{ words | divided_by: 200 | at_least: 1 }} min read
+      {{ read_minutes }} {{ t.min_read }}
       {% if page.tags and page.tags.size > 0 %}&middot; {% for tag in page.tags %}<a class="eyebrow-tag" href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">{{ tag }}</a>{% endfor %}{% endif %}
     </p>
     <h1 class="post-title">{{ page.title }}</h1>
@@ -15,22 +53,28 @@ layout: default
     {% endif %}
   </header>
 
+  {% if alt_post %}
+    <p class="post-translation meta">
+      <a href="{{ alt_post.url | relative_url }}" hreflang="{{ t.also_in_lang }}" lang="{{ t.also_in_lang }}">{{ t.also_in }} &rarr;</a>
+    </p>
+  {% endif %}
+
   <div class="post-content">
     {{ content }}
   </div>
 
-  {% if page.previous or page.next %}
-    <nav class="post-nav" aria-label="Post navigation">
+  {% if prev_post or next_post %}
+    <nav class="post-nav" aria-label="{{ t.post_nav }}">
       <div class="post-nav-prev">
-        {% if page.previous %}
-          <span class="meta">Older</span>
-          <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+        {% if prev_post %}
+          <span class="meta">{{ t.previous }}</span>
+          <a href="{{ prev_post.url | relative_url }}">{{ prev_post.title }}</a>
         {% endif %}
       </div>
       <div class="post-nav-next">
-        {% if page.next %}
-          <span class="meta">Newer</span>
-          <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+        {% if next_post %}
+          <span class="meta">{{ t.next }}</span>
+          <a href="{{ next_post.url | relative_url }}">{{ next_post.title }}</a>
         {% endif %}
       </div>
     </nav>

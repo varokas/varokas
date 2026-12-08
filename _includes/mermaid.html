@@ -8,5 +8,11 @@
     block.replaceWith(div);
   });
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral' });
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: dark ? 'dark' : 'neutral',
+    themeVariables: {
+      fontFamily: '"IBM Plex Sans", "IBM Plex Sans Thai", sans-serif'
+    }
+  });
 </script>

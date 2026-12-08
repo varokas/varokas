@@ -1,18 +1,46 @@
+{%- assign page_lang = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[page_lang] | default: site.data.i18n.en -%}
+{%- assign en_switch_url = '/' -%}
+{%- assign th_switch_url = '/th/' -%}
+{%- if page.ref -%}
+  {%- assign ref_posts = site.posts | where: "ref", page.ref -%}
+  {%- assign ref_pages = site.pages | where: "ref", page.ref -%}
+  {%- assign ref_docs = ref_posts | concat: ref_pages -%}
+  {%- for doc in ref_docs -%}
+    {%- assign doc_lang = doc.lang | default: "en" -%}
+    {%- if doc_lang == "en" -%}
+      {%- assign en_switch_url = doc.url -%}
+    {%- elsif doc_lang == "th" -%}
+      {%- assign th_switch_url = doc.url -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ page_lang }}">
   <head>
     {% include head.html %}
     {% if page.codeinjection_head %}{{ page.codeinjection_head }}{% endif %}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{ t.skip_to_content }}</a>
 
     <header class="site-header">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}">Posts</a>
-        <a href="{{ '/tags/' | relative_url }}">Tags</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a class="site-title" href="{{ t.home_url | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="{{ t.primary_nav }}">
+        <a href="{{ t.home_url | relative_url }}">{{ t.posts }}</a>
+        <a href="{{ t.tags_url | relative_url }}">{{ t.tags }}</a>
+        <a href="{{ t.feed_url | relative_url }}">{{ t.rss }}</a>
+        <span class="lang-switch" aria-label="Language">
+          {% if page_lang == 'en' %}
+            <span class="lang-current" aria-current="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <a href="{{ th_switch_url | relative_url }}" hreflang="th" lang="th">ไทย</a>
+          {% else %}
+            <a href="{{ en_switch_url | relative_url }}" hreflang="en" lang="en">EN</a>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-current" aria-current="true" lang="th">ไทย</span>
+          {% endif %}
+        </span>
       </nav>
     </header>
 
@@ -22,7 +50,7 @@
 
     <footer class="site-footer">
       <p>&copy; {{ 'now' | date: '%Y' }} {{ site.title }}</p>
-      <p><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a></p>
+      <p><a href="{{ t.feed_url | relative_url }}">{{ t.subscribe_rss }}</a></p>
     </footer>
     {% if page.codeinjection_foot %}{{ page.codeinjection_foot }}{% endif %}
     {% if page.mermaid %}{% include mermaid.html %}{% endif %}
